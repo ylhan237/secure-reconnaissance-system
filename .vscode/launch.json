@@ -1,0 +1,10 @@
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Security Service - demo (local)", "type":"python","request":"launch","module":"app.demo_security_only","cwd":"${workspaceFolder}","console":"integratedTerminal"},
+    {"name": "MQTT Subscriber (decrypt)", "type":"python","request":"launch","module":"app.demo_mqtt_sub","cwd":"${workspaceFolder}","console":"integratedTerminal","env":{"MQTT_BROKER_HOST":"localhost","MQTT_PORT":"1883","MQTT_TOPIC":"srp/frames"}},
+    {"name": "MQTT Publisher (latent)", "type":"python","request":"launch","module":"app.demo_mqtt_pub","cwd":"${workspaceFolder}","console":"integratedTerminal","env":{"SRP_IA_INPUT":"latent","MQTT_BROKER_HOST":"localhost","MQTT_PORT":"1883","MQTT_TOPIC":"srp/frames"}},
+    {"name": "PyTest (tests/)", "type":"python","request":"launch","module":"pytest","cwd":"${workspaceFolder}","args": ["-q"],"console":"integratedTerminal"}
+  ]
+}
